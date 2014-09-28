@@ -4,7 +4,8 @@ Welcome to the restcomm-ios-sdk wiki!
 
 1. Create a RestCommClient iOS library with a similar API to Twilio's that is able to leverage the RestComm REST API in order to trigger a call from Bob to Alice. We will be adding more functionality in the library internals as more modules (i.e. SIP signalling, WebRTC media, etc) are in place **[ Complete ]**
 2. Add a SIP module. Port Sofia SIP library to iOS and create an iOS App that is able to register with RestComm, make/receive SIP calls, send/receive 'instant' SIP messages (all these with/without authentication but with no media; just signaling). sofsip-cli project was used as a base and the user is now able to perform the aforementioned actions by sending the commands via a TextBox and a Button (like a cli) **[ Complete ]**
-3. Integrate Iteration 1 with Iteration 2, so that the cli part is removed and the SIP functionality is hidden behind the RestCommClient library **[ In Progress ]**
+3. Hide the cli part behind a high level SIP API. This will serve as an intermediate step before exposing the SIP functionality through the actual RestCommClient library which is the ultimate goal (see next milestone). This is needed because a. cli is not trivial to hide after all and b. RestCommClient API is much different than a typical SIP API, so I think it would much more efficient to break it in two steps **[ In Progress ]**
+4. Hide the high level SIP API we worked in the previous milestone behind a higher level of abstraction, the  RestCommClient library **[ TODO ]**
 4. Add a media module. WebRTC will be used **[ TODO ]**
 
 
