@@ -10,7 +10,7 @@ Welcome to the restcomm-ios-sdk wiki!
 
 ### Log
 
-#### Week 9
+#### Week 6
 Mon, August 25th: Started working on sample app utilizing sip_sofia to make a call in the linux box. Once that is ready I will copy paste to the RestCommLib for iOS.
 
 Wed, August 27th: Troubleshoot and fixed xlite in mac to work with US bridge (LinkSys has issues, Twinkle doesn't work with my microphone, etc). Continued work on sample app in linux. Was able to build correctly and setup a working SIP stack. Also was able to send and receive a message (by enhancing a nice howto I found in the sofia site that involved a caller and a callee). Then, worked on receiving an actual call from the LinkSys. Now trying to find how to setup the SDP properly from the called-party; we seem to get the offer but must somehow answer properly in order to go to the next step which is establishing the incoming call.
@@ -19,7 +19,7 @@ Sat, August 30th: Moved the libsofia 'user' code from Linux to iOS, by creating 
 
 Sun, August 31st: Fixed some issues such as the sofia event loop taking all the CPU and bringing the whole App to a halt once it runs (just ran this code in a separate thread with dispatch_async). Also fixed stopping the event loop gracefully in the 'client' side. Client can now send messages to the server UA fine. Next step is replacing the server UA with restcomm. Need to check with the guys how that's done, since I haven't found a way to interact via SIP message with restcomm. On a side note, the ios (stub) client library I have created doesn't really fit with SIP messages -it is designed to work with voice sessions plus presence, so the design might need some tweaking if we want to include SIP messaging facilities.
 
-#### Week 10
+#### Week 7
 
 Tue, Sept 2nd: Did some reading on the SIP RFC to refresh the basic functionality. Also, started working on the make call part using lib sofia by investigating sofsip_cli code. The downside with the project is that it uses glib for its event loop and other things. Since I want to avoid any more lgpl dependencies, plus avoid the fuss of making glib build for iOS I need to take it out of the picture and manage to cover the same needs without it. In order to make it easier to decypher the code I need to rebuild sofsip_cli with -O0 flag to avoid optimizations as they get in the way.
 
@@ -27,7 +27,7 @@ Thurs, Sept 4th: Built sofsip_cli with debug symbols and 0 optimizations and sta
 
 Sunday, Sept 7th: Got an answer from Jean, so I left the make call part for a while. I reorganized the projects so that they are all part of a single repo and can be pushed to the github. Pushed to git hub. Started working on the registration part of the iOS App to Restcomm so that I can send a message to the webrtc client.
 
-#### Week 11
+#### Week 8
 
 Monday, Sept 8th: Moved to the Linux box to implement the registration part as it is much easier to work on. Registration starts fine but we are presented with authentication which needs considerable work.
 
@@ -39,7 +39,7 @@ Sat, Sept 13th: Tried Jean's tips and although traffic seems correct and I get a
 
 Sun, Sept 14th: Resumed work on the Mac. Setup a new staging project and only left the sofsip-cli sources we interested in, in the source. Retried Jean's scenario in Linux and replied back to him. 
 
-#### Week 12
+#### Week 9
 
 Monday, Sept 15th: Started removing glib from code and turning it to C++ classes where needed, worked mainly in ssc_media.h/c. Most of this module is ready.
 
@@ -53,4 +53,3 @@ Saturday, Sept 20th: Tried doing an actual run of the binary in the iphone and i
 
 Sunday, Sept 21st: - Was able to receive a call from Alice/webRTC and to send and receive a message from Alice (with authentication). Apparently, the reason I couldn't send a message to Alice earlier was that the message was empty and due to a bug in my code, garbage were sent to Alice/webrtc. Also, confirmed that registrations are refreshed properly. Hence, all the basic functionality of a SIP UAC is in place. We now need to hide it behind our API.
 
-#### Week 13
