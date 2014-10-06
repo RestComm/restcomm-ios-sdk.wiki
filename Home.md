@@ -2,6 +2,16 @@ Welcome to the restcomm-ios-sdk wiki!
 
 ### Log
 
+#### Week 11
+
+Saturday, Oct 5th: More integration in RestCommClient; added messaging interface to RestCommClient API (in RCDevice object). Improved event mechanism by adding a second delegate to SipManager, RCConnection, exposed more events from CliInterface all the way to RestCommClient. Fixed some bugs. Now sample is fully functional. Need to decide what we'll do with presence though... 
+
+Friday, Oct 4th: Used RestCommClient library project from within test-ios-client project and worked on both: a. RestCommClient lib on further integrating it with SipManager, etc and b. on test-ios-client on removing the former SipManager, cli, etc that were part of the project structure with RestCommClient that contains them, so that test-ios-client only depends on RestCommClient. That way we simulate an actual user that wants to develop with RestCommClient. Also, with the same UI made calls both as a caller and as a called party. Still haven't added message functionality as it is not supported by the original RestCommClient APIs.
+
+Tuesday, Sept 30th: Changed the event mechanism on test-ios-sofia-cli staging project to use delegate protocols instead of plain calls, to follow standard Apple design patterns. Fixed some minor bugs and introduced 'cancel' functionality to the UI. Renamed SofiaSIP -> SipManager (it is supposed to be an abstraction afterall). Test Application works fine with SipManager. Started working on the RestCommClient part. Incorporated sofia-sip, SipManager and CliInterface modules into RestCommClient and it builds with no errors but some warnings. Started working on integrating SipManager into the RestCommClient core modules. Finally, introduced another staging project, test-ios-client that is going to test RestCommClient as a whole, that is the whole stack: RestCommClient > SipManager > CliInterface > Sofia SIP, using the same UI we created for test-ios-sofia-cli. 
+
+Monday, Sept 29th: Some code cleanup plus a lot of book-keeping tasks.
+
 #### Week 10
 
 Sunday, Sept 28th: Added hooks and APIs for the rest of the basic SIP functionality that we need in order for the core App to work properly. Moreover, I started working on putting new UI elements so that the basic SIP functionality can actually be invoked properly by the Application and not through a single text box (which used to work like a cli for any command). I added separate UI elements for calls and messages, and added a message history 'wall' so that any messages exchanged get written there. I also simplified the use of SIP URIs so that bare names are used (for example you reach Alice, by dialling 'alice' and not sip:alice@...). By the end of the day I was able to make/receive a call and send/receive messages through the new UI elements. Behind the UI a clean API is utilised that hides the cli completely. Here's a screenshot to get an idea:
